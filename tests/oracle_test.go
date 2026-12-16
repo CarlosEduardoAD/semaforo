@@ -8,7 +8,7 @@ import (
 	"go.uber.org/goleak"
 	upstream "golang.org/x/sync/semaphore"
 
-	local "semaforo"
+	local "github.com/CarlosEduardoAD/semaforo"
 )
 
 type weightedSemaphore interface {

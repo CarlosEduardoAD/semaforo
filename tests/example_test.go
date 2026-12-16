@@ -4,7 +4,7 @@ import (
 	"context"
 	"fmt"
 
-	semaphore "semaforo"
+	semaphore "github.com/CarlosEduardoAD/semaforo"
 )
 
 func Example() {

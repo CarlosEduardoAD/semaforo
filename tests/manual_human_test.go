@@ -3,8 +3,9 @@ package tests_test
 import (
 	"context"
 	"fmt"
-	semaphore "semaforo"
 	"testing"
+
+	semaphore "github.com/CarlosEduardoAD/semaforo"
 )
 
 func TestHuman_ShouldBehaviorAsSemaphore(t *testing.T) {

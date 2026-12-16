@@ -1,4 +1,4 @@
-module semaforo
+module github.com/CarlosEduardoAD/semaforo
 
 go 1.26.0
 

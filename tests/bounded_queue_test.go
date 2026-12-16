@@ -6,7 +6,7 @@ import (
 	"testing"
 	"testing/synctest"
 
-	semaphore "semaforo"
+	semaphore "github.com/CarlosEduardoAD/semaforo"
 )
 
 func TestWeighted_QueueLimitCancellationFreesSlot(t *testing.T) {

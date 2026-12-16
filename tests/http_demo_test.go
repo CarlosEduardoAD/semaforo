@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	semaphore "semaforo"
+	semaphore "github.com/CarlosEduardoAD/semaforo"
 )
 
 func TestWeighted_HTTPRequestsWithDebug(t *testing.T) {

@@ -101,7 +101,7 @@ formatters:
   enable: [gofumpt, goimports]
   settings:
     goimports:
-      local-prefixes: [semaforo]
+      local-prefixes: [github.com/CarlosEduardoAD/semaforo]
 
 issues:
   max-issues-per-linter: 0

@@ -25,14 +25,14 @@ em `tests/` e acessam a API pública por import. A API é experimental.
 
 ## Uso
 
-O caminho atual do módulo é `semaforo`. Compartilhe a mesma instância entre
+O caminho do módulo é `github.com/CarlosEduardoAD/semaforo`. Compartilhe a mesma instância entre
 as goroutines cujo acesso deve ser limitado:
 
 ```go
 import (
     "context"
 
-    semaphore "semaforo"
+    semaphore "github.com/CarlosEduardoAD/semaforo"
 )
 
 func executar(ctx context.Context, sem *semaphore.Weighted) error {
@@ -88,25 +88,19 @@ cria e os recursos usados antes de `Acquire`.
 
 ## Usar em outro projeto
 
-Enquanto o endereço público não estiver definido, use uma substituição local
-no `go.mod` do projeto consumidor:
+Instale direto do repositório público:
 
-```go
-module example.com/meu-projeto
-
-go 1.26.0
-
-require semaforo v0.0.0
-
-replace semaforo => /caminho/absoluto/para/semaforo
+```bash
+go get github.com/CarlosEduardoAD/semaforo@latest
 ```
 
-O import continua sendo `semaphore "semaforo"`. Execute `go mod tidy` no consumidor.
+E importe:
 
-Para distribuição por `go get`, o `module` precisa ser o endereço real do
-repositório; esse mesmo caminho deve ser usado nos imports dos tests e exemplos.
-Depois de defini-lo, teste e publique uma versão no repositório. A documentação
-oficial descreve [como publicar módulos](https://go.dev/doc/modules/publishing).
+```go
+import semaphore "github.com/CarlosEduardoAD/semaforo"
+```
+
+Execute `go mod tidy` no consumidor para resolver dependências.
 
 ## tests e logs
 

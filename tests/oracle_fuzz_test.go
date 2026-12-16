@@ -7,7 +7,7 @@ import (
 
 	upstream "golang.org/x/sync/semaphore"
 
-	local "semaforo"
+	local "github.com/CarlosEduardoAD/semaforo"
 )
 
 func FuzzWeightedMatchesOracle(f *testing.F) {
