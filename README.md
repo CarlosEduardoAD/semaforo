@@ -8,7 +8,7 @@ Sinta-se à vontade para utilizar, apenas entenda que a biblioteca é uma
 reimplementação não oficial e que bugs ou outros riscos não estão relacionados
 ao código oficial da lib mas relacionado ao meu código.
 
-Fique a à vontade para contribuir também ;)
+Fique a à vontade para contribuir e me contatar caso precise ;)
 
 A implementação usa somente a biblioteca padrão. O upstream fixo em v0.25.0 e
 `goleak` são usados pelos tests. O módulo requer Go 1.26.0 ou superior.
