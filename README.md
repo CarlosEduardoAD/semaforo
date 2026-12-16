@@ -1,8 +1,14 @@
 # semaforo
 
-Biblioteca experimental de semáforo ponderado em Go, criada como estudo pessoal
-a partir de [golang.org/x/sync/semaphore](https://github.com/golang/sync/tree/v0.25.0/semaphore).
+Pequena reimplementação de um semafóro como estudo pessoal
+baseado em [golang.org/x/sync/semaphore](https://github.com/golang/sync/tree/v0.25.0/semaphore).
 As melhorias locais são descritas em [UPSTREAM.md](UPSTREAM.md).
+
+Sinta-se à vontade para utilizar, apenas entenda que a biblioteca é uma
+reimplementação não oficial e que bugs ou outros riscos não estão relacionados
+ao código oficial da lib mas relacionado ao meu código.
+
+Fique a à vontade para contribuir também ;)
 
 A implementação usa somente a biblioteca padrão. O upstream fixo em v0.25.0 e
 `goleak` são usados pelos tests. O módulo requer Go 1.26.0 ou superior.
@@ -154,8 +160,7 @@ nilaway ./...
 
 ## Licença e procedência
 
-Distribuída sob a [licença BSD de três cláusulas](LICENSE), com os avisos de
-copyright de The Go Authors preservados. O cabeçalho original permanece em
+Distribuída sob a [licença BSD de três cláusulas](LICENSE). O cabeçalho original permanece em
 `semaphore.go`; [UPSTREAM.md](UPSTREAM.md) identifica a origem e as modificações.
 
 Ao redistribuir o código, preserve os avisos e inclua `LICENSE`, inclusive
