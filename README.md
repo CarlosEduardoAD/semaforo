@@ -5,14 +5,14 @@ a partir de [golang.org/x/sync/semaphore](https://github.com/golang/sync/tree/v0
 As melhorias locais são descritas em [UPSTREAM.md](UPSTREAM.md).
 
 A implementação usa somente a biblioteca padrão. O upstream fixo em v0.25.0 e
-`goleak` são usados pelos testes. O módulo requer Go 1.26.0 ou superior.
+`goleak` são usados pelos tests. O módulo requer Go 1.26.0 ou superior.
 
 ## Organização
 
 ```text
 semaforo/
 ├── semaphore.go    # implementação completa da biblioteca
-├── testes/         # testes, exemplo executável, fuzzing e benchmarks
+├── tests/         # tests, exemplo executável, fuzzing e benchmarks
 ├── go.mod
 ├── go.sum
 ├── LICENSE
@@ -21,7 +21,7 @@ semaforo/
 ```
 
 O pacote importável é `semaphore`, na raiz. Todos os arquivos de teste ficam
-em `testes/` e acessam a API pública por import. A API é experimental.
+em `tests/` e acessam a API pública por import. A API é experimental.
 
 ## Uso
 
@@ -104,28 +104,28 @@ replace semaforo => /caminho/absoluto/para/semaforo
 O import continua sendo `semaphore "semaforo"`. Execute `go mod tidy` no consumidor.
 
 Para distribuição por `go get`, o `module` precisa ser o endereço real do
-repositório; esse mesmo caminho deve ser usado nos imports dos testes e exemplos.
+repositório; esse mesmo caminho deve ser usado nos imports dos tests e exemplos.
 Depois de defini-lo, teste e publique uma versão no repositório. A documentação
 oficial descreve [como publicar módulos](https://go.dev/doc/modules/publishing).
 
-## Testes e logs
+## tests e logs
 
-Execute da raiz. `go test` sozinho não procura testes em subpastas.
+Execute da raiz. `go test` sozinho não procura tests em subpastas.
 
 ```bash
 go test -race -shuffle=on -count=1 -timeout=60s ./...
 go vet ./...
-go test -race -run='^TestWeighted_HTTPRequestsWithDebug$' -count=1 -timeout=30s -v ./testes
-go test -race -run='^TestWeighted_RejectedRelease' -count=1 -timeout=30s -v ./testes
-go test -race -run='^TestWeighted_QueueLimit' -count=1 -timeout=30s -v ./testes
+go test -race -run='^TestWeighted_HTTPRequestsWithDebug$' -count=1 -timeout=30s -v ./tests
+go test -race -run='^TestWeighted_RejectedRelease' -count=1 -timeout=30s -v ./tests
+go test -race -run='^TestWeighted_QueueLimit' -count=1 -timeout=30s -v ./tests
 ```
 
-[testes/http_demo_test.go](testes/http_demo_test.go) mostra cinco chamadas HTTP
+[tests/http_demo_test.go](tests/http_demo_test.go) mostra cinco chamadas HTTP
 para um servidor local, com duas simultâneas. Os logs acompanham `Acquire`,
 HTTP, fechamento da resposta e `Release`. Canais controlam as respostas, sem
 sleeps para ordenar o teste.
 
-Os testes de contrato rodam contra a implementação local e o upstream.
+Os tests de contrato rodam contra a implementação local e o upstream.
 As melhorias próprias têm cenários locais. `testing/synctest` coordena os
 cenários concorrentes e `goleak` verifica vazamentos ao final da suíte.
 
@@ -135,10 +135,10 @@ Como a suíte está em outro pacote, use `-coverpkg=.` para medir a implementaç
 
 ```bash
 mkdir -p results
-go test -race -coverpkg=. -coverprofile=results/coverage.out ./testes
+go test -race -coverpkg=. -coverprofile=results/coverage.out ./tests
 go tool cover -func=results/coverage.out
-go test -race -run='^$' -fuzz=FuzzWeightedMatchesOracle -fuzztime=10s -parallel=4 -timeout=60s ./testes
-go test -run='^$' -bench=. -benchmem -benchtime=1s -count=10 -cpu=1,2,4,8 ./testes > results/benchmarks.txt
+go test -race -run='^$' -fuzz=FuzzWeightedMatchesOracle -fuzztime=10s -parallel=4 -timeout=60s ./tests
+go test -run='^$' -bench=. -benchmem -benchtime=1s -count=10 -cpu=1,2,4,8 ./tests > results/benchmarks.txt
 ```
 
 O fuzzing compara históricos sequenciais válidos. Não demonstra equivalência

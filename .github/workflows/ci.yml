@@ -29,8 +29,8 @@ jobs:
       - name: Test
         run: |
           mkdir -p results
-          go test -race -shuffle=on -count=1 -timeout=60s -coverpkg=. -coverprofile=results/coverage.out ./testes
+          go test -race -shuffle=on -count=1 -timeout=60s -coverpkg=. -coverprofile=results/coverage.out ./tests
       - name: Fuzz smoke
-        run: go test -race -run='^$' -fuzz=FuzzWeightedMatchesOracle -fuzztime=10s -parallel=4 -timeout=60s ./testes
+        run: go test -race -run='^$' -fuzz=FuzzWeightedMatchesOracle -fuzztime=10s -parallel=4 -timeout=60s ./tests
       - name: Build
         run: go build ./...
